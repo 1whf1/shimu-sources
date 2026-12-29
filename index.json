@@ -1,19 +1,4 @@
 {
   "format": 1,
-  "modules": [
-    {
-      "id": "nasa-moon",
-      "name": "NASA 月球可视化",
-      "version": "1.0.0",
-      "description": "NASA 科学可视化工作室公开发布的月相和月球轨道视频。",
-      "api": 1,
-      "adult": false,
-      "repo": "1whf1/shimu-sources",
-      "tag": "v0.3.0",
-      "sha256": {
-        "manifest.json": "460a9574f0294565ac49a8de7237531bb000e7b7a1917b278c96539ceecdcaf5",
-        "main.js": "f765c1733d912f067ba22eedafa179a3d998ea1e91a3b010b8cfeba9c428ee85"
-      }
-    }
-  ]
+  "modules": []
 }
