@@ -2,17 +2,17 @@
   "format": 1,
   "modules": [
     {
-      "id": "hongguo",
-      "name": "「推荐」红果",
-      "version": "1.0.1",
-      "description": "短剧 · 漫剧 · AI 剧 · 听书",
+      "id": "nasa-moon",
+      "name": "NASA 月球可视化",
+      "version": "1.0.0",
+      "description": "NASA 科学可视化工作室公开发布的月相和月球轨道视频。",
       "api": 1,
       "adult": false,
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.2.0",
+      "tag": "v0.3.0",
       "sha256": {
-        "manifest.json": "493093eb1bf84fb06897b914112608da6ff91e86d35faaee0622ac56797e7963",
-        "main.js": "4ea51aea0f64beda79437142ed8d6f90e67c1b9e935fe984e4360d6abe3152c9"
+        "manifest.json": "460a9574f0294565ac49a8de7237531bb000e7b7a1917b278c96539ceecdcaf5",
+        "main.js": "f765c1733d912f067ba22eedafa179a3d998ea1e91a3b010b8cfeba9c428ee85"
       }
     }
   ]
