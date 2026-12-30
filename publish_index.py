@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE_REPO = '1whf1/shimu-sources'
 ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,31}')
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+')
+CATEGORIES = ('anime', 'drama', 'comic', 'novel', 'movie')
 
 
 def git(*args):
@@ -34,10 +35,12 @@ def build_index(tag):
         if (entry['id'] != module_id or not entry['name'].strip()
                 or not VERSION.fullmatch(entry['version']) or entry['runtime'] != 'js'
                 or type(entry['api']) is not int or entry['api'] not in (1, 2)
-                or type(entry['adult']) is not bool or not isinstance(entry['description'], str)):
+                or type(entry['adult']) is not bool or not isinstance(entry['description'], str)
+                or ('category' in entry and entry['category'] not in CATEGORIES)):
             raise ValueError(f'{module_id}：模块清单字段无效')
+        fields = ('id', 'name', 'version', 'description', 'api', 'adult', 'category')
         modules.append({
-            **{key: entry[key] for key in ('id', 'name', 'version', 'description', 'api', 'adult')},
+            **{key: entry[key] for key in fields if key in entry},
             'repo': SOURCE_REPO,
             'tag': tag,
             'sha256': {
