@@ -38,10 +38,11 @@
       "description": "AI 短剧",
       "api": 1,
       "adult": true,
+      "category": "drama",
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.5.0",
+      "tag": "v0.5.1",
       "sha256": {
-        "manifest.json": "b7eaea375354e546e45371e98a440ab012068feee962f636c2928fca04a2d98a",
+        "manifest.json": "f4084d0210943799c27795be3a9948365899b944ca158e87f1a108aeddde315b",
         "main.js": "decb5110f78483ca790ca5faadca8099e5ce2632788a227aad001a540543a5f7"
       }
     },
@@ -82,10 +83,11 @@
       "description": "绿果短剧站源：推荐、最新、最热、新上架、魔创、魔改、午夜、漫剧，支持搜索、详情、分集与播放。优化版：详情单请求、列表分页加大。",
       "api": 1,
       "adult": true,
+      "category": "drama",
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.5.0",
+      "tag": "v0.5.1",
       "sha256": {
-        "manifest.json": "c9b7646a375b03f620121286b2319154b716246185592702cd9f41294c17015f",
+        "manifest.json": "d2652e82fc532b465d6824a18f9a23e921fb645be1c02cec20a6ed2a35e8f0ea",
         "main.js": "891379acb4dbd2dc77757b4bbbb4634377d2e7285aee6459ad49542790ce836b"
       }
     }
