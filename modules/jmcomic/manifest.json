@@ -2,8 +2,8 @@
   "id": "jmcomic",
   "category": "comic",
   "name": "禁漫天堂",
-  "version": "1.2.1",
-  "description": "浏览、搜索、软件内阅读及自动选线。",
+  "version": "1.0.0",
+  "description": "漫画推荐、分类、排行榜、作品与作者及标签搜索、内嵌阅读及自动选线。",
   "runtime": "js",
   "api": 2,
   "adult": true,
@@ -48,11 +48,12 @@
   "capabilities": [
     "search"
   ],
-  "baseUrl": "https://18comic6.com",
+  "baseUrl": "https://18comic.pw",
   "noHostRotation": true,
   "routeGroups": {
     "catalog": {
       "origins": [
+        "https://18comic.pw",
         "https://18comic6.com",
         "https://18comic66.com",
         "https://18comic04.net",
@@ -72,7 +73,6 @@
         "https://18comic666.cc",
         "https://18comic666.net",
         "https://18comic888.cc",
-        "https://18comic.pw",
         "https://jmcomic.nl",
         "https://18comic1.nl",
         "https://18comic.nl",
@@ -92,5 +92,19 @@
       "probePath": "/enter",
       "probeHtmlMarker": "/album/"
     }
-  }
+  },
+  "searchCategories": [
+    {
+      "id": "title",
+      "name": "作品"
+    },
+    {
+      "id": "author",
+      "name": "作者"
+    },
+    {
+      "id": "tag",
+      "name": "标签"
+    }
+  ]
 }

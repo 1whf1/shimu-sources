@@ -196,8 +196,17 @@ module.exports = {
     if (!entry) throw new Error("Hanime1 分类无效");
     return list("/search?genre=" + encodeURIComponent(entry.genre) + "&page=" + page, page, false);
   },
-  search(page, query) {
-    return list("/search?query=" + encodeURIComponent(query) + "&page=" + page, page, false);
+  search(page, query, filters) {
+    const params = [["query", query], ["page", String(page)]];
+    if (filters && typeof filters === "object") {
+      for (const key of ["genre", "sort", "date", "duration"]) {
+        if (filters[key] && filters[key].length === 1) params.push([key, filters[key][0]]);
+      }
+      for (const tag of filters.tags || []) params.push(["tags[]", tag]);
+      if (filters.tags && filters.tags.length && filters.broad) params.push(["broad", "on"]);
+    }
+    return list("/search?" + params.map(([key, value]) =>
+      encodeURIComponent(key) + "=" + encodeURIComponent(value)).join("&"), page, false);
   },
   seasons(sourceId) {
     if (!/^\d+$/.test(sourceId)) throw new Error("Hanime1 视频编号无效");
