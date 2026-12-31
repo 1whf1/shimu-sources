@@ -1,4 +1,4 @@
-const origin = "https://www.hanime133.com";
+const origin = "https://www.hanime166.cc";
 const releaseSort = "最新上市";
 const uploadSort = "最新上傳";
 const categories = [
@@ -36,7 +36,7 @@ function fetchPage(path) {
   return host.fetch({
     method: "GET", url: origin + path, routeGroup: "catalog",
     headers: { Accept: "text/html", "Accept-Language": "zh-CN,zh;q=0.9", "User-Agent": "Mozilla/5.0" },
-    timeoutMs: 6500, limit: 2 * 1024 * 1024,
+    timeoutMs: 4500, limit: 2 * 1024 * 1024,
   });
 }
 

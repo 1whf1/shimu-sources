@@ -53,13 +53,15 @@
     "search",
     "seasons"
   ],
-  "baseUrl": "https://www.hanime133.com",
+  "baseUrl": "https://www.hanime166.cc",
   "noHostRotation": true,
   "routeGroups": {
     "catalog": {
       "origins": [
-        "https://www.hanime133.com",
         "https://www.hanime166.cc",
+        "https://www.hanime169.com",
+        "https://www.hanime133.com",
+        "https://www.hanime169.net",
         "https://www.hanime16.com",
         "https://www.hanime103.net",
         "https://www.hanime166.net",
@@ -74,8 +76,6 @@
         "https://www.hanime101.net",
         "https://www.hanime169.cc",
         "https://www.hanime1.my",
-        "https://www.hanime169.net",
-        "https://www.hanime169.com",
         "https://www.hanime999.cc",
         "https://www.hanime999.net",
         "https://www.hanime999.com",
@@ -97,7 +97,8 @@
         "https://www.hanime02.com",
         "https://www.hanime1-me.cc"
       ],
-      "probePath": "/enter",
+      "probeAll": true,
+      "probePath": "/search?genre=3DCG&page=2",
       "probeHtmlMarker": "/watch?v="
     }
   }
