@@ -1,0 +1,22 @@
+{
+  "id": "x99novel",
+  "category": "novel",
+  "name": "CA情色小说",
+  "version": "1.0.0",
+  "description": "小说分类、搜索和原生文字阅读，支持 X99 导航列出的四条线路。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "hosts": ["99xs.sbs", "99xs.icu", "99xs.one", "99xs.top"],
+  "capabilities": ["search"],
+  "baseUrl": "https://99xs.sbs",
+  "noHostRotation": true,
+  "routeGroups": {
+    "catalog": {
+      "origins": ["https://99xs.sbs", "https://99xs.icu", "https://99xs.one", "https://99xs.top"],
+      "probeAll": true,
+      "probePath": "/enter",
+      "probeHtmlMarker": "id=\"grid-wrapper\""
+    }
+  }
+}
