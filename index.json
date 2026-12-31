@@ -90,6 +90,21 @@
         "manifest.json": "d2652e82fc532b465d6824a18f9a23e921fb645be1c02cec20a6ed2a35e8f0ea",
         "main.js": "891379acb4dbd2dc77757b4bbbb4634377d2e7285aee6459ad49542790ce836b"
       }
+    },
+    {
+      "id": "x99novel",
+      "name": "CA情色小说",
+      "version": "1.0.0",
+      "description": "小说分类、搜索和原生文字阅读，支持 X99 导航列出的四条线路。",
+      "api": 2,
+      "adult": true,
+      "category": "novel",
+      "repo": "1whf1/shimu-sources",
+      "tag": "v0.5.3",
+      "sha256": {
+        "manifest.json": "675b19e2f3ff5b7cd3a90a80c2b873a2a518daac0a76f36c818d94a0e96e4947",
+        "main.js": "34e9b48ad7d0d4aa72ac3ca14da31b4b6fb3189984e50778e3d589310175741c"
+      }
     }
   ]
 }
