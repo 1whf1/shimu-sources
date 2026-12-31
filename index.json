@@ -10,10 +10,10 @@
       "adult": true,
       "category": "anime",
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.5.0",
+      "tag": "v0.5.2",
       "sha256": {
-        "manifest.json": "04cabf6b51f9c34e57cd07a17c2485d8db2ff7c0e7ac0237369d6fdb5b288eee",
-        "main.js": "d71fa93d78604854e21f5d504e1210afa3d893281b2884ef6f23fa8a6340f4bc"
+        "manifest.json": "fb51c42aded4f20cb8d523d0ca8059111a1dfb9d2cdff5dc90101ccd1498417b",
+        "main.js": "7bfd0a2a962c33c5212bee087f49f51f08a231e5a5c312c9d147cb9fc5ac839a"
       }
     },
     {
