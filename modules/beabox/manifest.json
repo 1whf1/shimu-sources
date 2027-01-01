@@ -6,6 +6,7 @@
   "runtime": "js",
   "api": 1,
   "adult": true,
+  "category": "movie",
   "hosts": [
     "bh4066.top",
     "beabox.cc",
