@@ -1,0 +1,76 @@
+{
+  "id": "huangguo-duanju",
+  "category": "drama",
+  "name": "黄果短剧",
+  "version": "1.0.0",
+  "description": "黄果短剧多线路，支持官网首页轮播、标签、专题与排行榜，支持分集评论。",
+  "runtime": "js",
+  "api": 2,
+  "adult": true,
+  "baseUrl": "https://hgduanju2.com",
+  "hosts": [
+    "hgduanju2.net",
+    "hgduanju2.com",
+    "hgduanju1.net",
+    "hgduanju1.com",
+    "pku.xxbgwypx.cc",
+    "huangguoai.com",
+    "*.vcwinford.cc",
+    "*.bustvg.cn",
+    "*.efzstic.cn"
+  ],
+  "capabilities": [
+    "search",
+    "suggestions",
+    "rankings",
+    "sitePages"
+  ],
+  "noHostRotation": true,
+  "keepDetailEpisodes": true,
+  "coverHeaders": {
+    "Referer": "https://hgduanju2.com/"
+  },
+  "media": {
+    "imageDecrypt": {
+      "algorithm": "aes-128-cbc",
+      "key": "f5d965df75336270",
+      "iv": "97b60394abc2fbe1"
+    }
+  },
+  "rankings": [
+    {
+      "name": "热播榜",
+      "id": "huangguo-duanju-hot"
+    },
+    {
+      "name": "推荐榜",
+      "id": "huangguo-duanju-recommend"
+    },
+    {
+      "name": "潜力榜",
+      "id": "huangguo-duanju-potential"
+    }
+  ],
+  "routeGroups": {
+    "public-pages": {
+      "origins": [
+        "https://hgduanju2.net",
+        "https://hgduanju2.com",
+        "https://hgduanju1.net",
+        "https://hgduanju1.com"
+      ],
+      "probePath": "/status.html",
+      "probeHtmlMarker": "ok"
+    },
+    "detail-pages": {
+      "origins": [
+        "https://hgduanju2.com",
+        "https://hgduanju1.net",
+        "https://hgduanju2.net",
+        "https://hgduanju1.com"
+      ],
+      "probePath": "/status.html",
+      "probeHtmlMarker": "ok"
+    }
+  }
+}
