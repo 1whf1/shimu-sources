@@ -32,18 +32,18 @@
       }
     },
     {
-      "id": "huangguoai",
-      "name": "黄果 AI",
+      "id": "huangguo-duanju",
+      "name": "黄果短剧",
       "version": "1.0.0",
-      "description": "AI 短剧",
-      "api": 1,
+      "description": "黄果短剧多线路，支持官网首页轮播、标签、专题与排行榜，支持分集评论。",
+      "api": 2,
       "adult": true,
       "category": "drama",
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.5.1",
+      "tag": "v0.5.4",
       "sha256": {
-        "manifest.json": "f4084d0210943799c27795be3a9948365899b944ca158e87f1a108aeddde315b",
-        "main.js": "decb5110f78483ca790ca5faadca8099e5ce2632788a227aad001a540543a5f7"
+        "manifest.json": "ff5d17a7af04aaf5800b417c157fd1abb71484f112c0e541b574058354925767",
+        "main.js": "8dc89f3bbc78b3b837d828957d4493f82cd5034f1dcb28ec4599c175748fc52a"
       }
     },
     {
