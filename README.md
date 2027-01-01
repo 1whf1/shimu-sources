@@ -11,14 +11,16 @@
 
 ## 发布在线更新
 
-把模块改动与预装名单提交到 `main`，为该提交创建一个未使用过的 Git 标签，例如 `v1.0.0`。标签代表整仓快照，各模块用自己的 `version` 判定是否有更新。
+站源仓库从 v0.0.1 开始编号，下一版为 v0.0.2，之后按补丁号递增。
+
+把模块改动与预装名单提交到 `main`，为该提交创建一个未使用过的 Git 标签，例如 `v0.0.2`。标签代表整仓快照，各模块用自己的 `version` 判定是否有更新。
 
 ```sh
-git tag v1.0.0
-python publish_index.py v1.0.0
-git push origin v1.0.0
+git tag v0.0.2
+python publish_index.py v0.0.2
+git push origin v0.0.2
 git add index.json
-git commit -m "发布站源索引 v1.0.0"
+git commit -m "发布站源索引 v0.0.2"
 git push origin main
 ```
 
