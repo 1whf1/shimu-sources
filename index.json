@@ -2,6 +2,20 @@
   "format": 1,
   "modules": [
     {
+      "id": "beabox",
+      "name": "笔盒",
+      "version": "1.0.0",
+      "description": "首页专题 · 分类视频 · 在线搜索",
+      "api": 1,
+      "adult": true,
+      "repo": "1whf1/shimu-sources",
+      "tag": "v0.5.5",
+      "sha256": {
+        "manifest.json": "09bf00d2cdf63c18b63f27b0a171c35b60d725310d88548a572da7a2f13515f0",
+        "main.js": "7a1a6c87b95248e92e8bd149fb4ef1861983df2187fcedd01e481aad7973445d"
+      }
+    },
+    {
       "id": "hanime1",
       "name": "Hanime1",
       "version": "1.0.0",
