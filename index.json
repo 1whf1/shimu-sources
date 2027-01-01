@@ -8,10 +8,11 @@
       "description": "首页专题 · 分类视频 · 在线搜索",
       "api": 1,
       "adult": true,
+      "category": "movie",
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.0.1",
+      "tag": "v0.0.2",
       "sha256": {
-        "manifest.json": "09bf00d2cdf63c18b63f27b0a171c35b60d725310d88548a572da7a2f13515f0",
+        "manifest.json": "a18606e24458f674082d19c1527cf0f47e4aee04f0dfb36688d0c1e9455d1161",
         "main.js": "7a1a6c87b95248e92e8bd149fb4ef1861983df2187fcedd01e481aad7973445d"
       }
     },
