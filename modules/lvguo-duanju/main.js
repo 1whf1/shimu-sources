@@ -59,39 +59,6 @@ function request(url, headers) {
     }
 }
 
-function post(url, headers, body) {
-    var h = { 'User-Agent': UA, 'Referer': BASE + '/', 'Content-Type': 'application/json', 'Accept': 'application/json' };
-    var key;
-    if (headers) {
-        for (key in headers) {
-            if (Object.prototype.hasOwnProperty.call(headers, key)) h[key] = headers[key];
-        }
-    }
-    var response = null;
-    try {
-        response = host.fetch({
-            method: 'POST',
-            url: url,
-            headers: h,
-            body: body || '{}',
-            timeoutMs: 12000,
-            followRedirects: true,
-            anyStatus: true,
-            limit: 1048576
-        });
-    } catch (e) {
-        return null;
-    }
-    if (!response || response.status < 200 || response.status >= 300) return null;
-    var text = String(response.body || '');
-    if (!text) return null;
-    try {
-        return JSON.parse(text);
-    } catch (e) {
-        return null;
-    }
-}
-
 function categoryOf(category) {
     var id = String(category || '').replace(/^\s+|\s+$/g, '');
     if (!id) return CATEGORIES[0];
@@ -175,38 +142,66 @@ function pageOf(payload, page) {
     return { items: items, hasMore: hasMore };
 }
 
-/* ---------------- 年龄令牌 ---------------- */
+/* ---------------- 播放 ---------------- */
 
-function savedToken() {
-    try {
-        return String(host.loadState(TOKEN_STATE) || '');
-    } catch (e) {
-        return '';
+function playbackRequest(path, token, cached) {
+    var stage = token ? '获取播放地址' : '年龄确认';
+    var headers = { 'User-Agent': UA, 'Referer': BASE + '/', 'Accept': 'application/json' };
+    if (token) headers['X-Age-Token'] = token;
+    else headers['Content-Type'] = 'application/json';
+
+    for (var attempt = 0; ; attempt++) {
+        var response;
+        try {
+            response = host.fetch({
+                method: token ? 'GET' : 'POST',
+                url: BASE + '/api/v1/' + path,
+                headers: headers,
+                body: token ? '' : '{}',
+                timeoutMs: attempt === 0 ? 5000 : 9000,
+                followRedirects: true,
+                anyStatus: true,
+                limit: 1048576
+            });
+        } catch (e) {
+            if (e.interrupted || e.backoff || e.blocked || e.oversized) throw e;
+            if (attempt === 0) continue;
+            throw new Error(stage + '失败：' + (/timeout|deadline/i.test(String(e)) ? '请求超时' : '网络请求失败'));
+        }
+        var status = response.status;
+        if (status === 429) {
+            var retry = response.headers && response.headers['Retry-After'];
+            var seconds = retry && Number(retry[0]);
+            var wait = seconds > 0 ? seconds + ' 秒后' : '稍后';
+            throw new Error(stage + '被限流（HTTP 429），请' + wait + '重试');
+        }
+        if (cached && (status === 401 || status === 403)) return '';
+        if (attempt === 0 && (status === 408 || status >= 500)) continue;
+        if (status < 200 || status >= 300) throw new Error(stage + '失败：HTTP ' + status);
+        var payload;
+        try {
+            payload = JSON.parse(response.body);
+        } catch (e) {
+            if (attempt === 0) continue;
+            throw new Error(stage + '失败：接口响应格式异常');
+        }
+        var data = payload && payload.data;
+        var value = data && data[token ? 'url' : 'token'];
+        if (typeof value === 'string' && value.trim()) return value.trim();
+        if (cached) return '';
+        if (attempt > 0) throw new Error(stage + (token ? '失败：该集未返回播放链接' : '失败：未返回凭证'));
     }
 }
 
-function storeToken(value) {
-    try {
-        host.saveState(TOKEN_STATE, value);
-    } catch (e) { }
-}
-
-function fetchToken() {
-    var payload = post(BASE + '/api/v1/age/confirm', null, '{}');
-    var token = payload && payload.data && payload.data.token ? textOf(payload.data.token) : '';
-    if (token) storeToken(token);
-    return token;
-}
-
-/* ---------------- 播放 ---------------- */
-
-function playOnce(dramaId, episodeId, token) {
-    if (!token) return '';
-    var payload = request(
-        BASE + '/api/v1/dramas/' + dramaId + '/episodes/' + episodeId + '/play-url',
-        { 'X-Age-Token': token }
-    );
-    var url = payload && payload.data && payload.data.url ? textOf(payload.data.url) : '';
+function playbackUrl(target) {
+    var path = 'dramas/' + target.dramaId + '/episodes/' + target.episodeId + '/play-url';
+    var token = host.loadState(TOKEN_STATE);
+    var url = token && playbackRequest(path, token, true);
+    if (!url) {
+        token = playbackRequest('age/confirm');
+        host.saveState(TOKEN_STATE, token);
+        url = playbackRequest(path, token);
+    }
     return url.replace(/&amp;/g, '&');
 }
 
@@ -321,13 +316,7 @@ module.exports = {
         var target = episodeOf(chapter);
         if (!target) throw new Error('无法识别这一集，请返回重新进入');
 
-        var token = savedToken() || fetchToken();
-        var url = playOnce(target.dramaId, target.episodeId, token);
-        if (!url) {
-            token = fetchToken();
-            url = playOnce(target.dramaId, target.episodeId, token);
-        }
-        if (!url) throw new Error('播放地址获取失败，请稍后重试或换一集');
+        var url = playbackUrl(target);
 
         var media = {
             url: url,
@@ -356,11 +345,7 @@ module.exports = {
                 variants.push(variant);
             }
         }
-        if (variants.length) {
-            var primary = variants.shift();
-            primary.variants = variants;
-            return primary;
-        }
+        media.variants = variants;
         media.url = entry.url;
         media.playlist = entry.playlist;
         media.durationMs = entry.durationMs;
