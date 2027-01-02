@@ -100,10 +100,10 @@
       "adult": true,
       "category": "drama",
       "repo": "1whf1/shimu-sources",
-      "tag": "v0.0.1",
+      "tag": "v0.0.3",
       "sha256": {
         "manifest.json": "d2652e82fc532b465d6824a18f9a23e921fb645be1c02cec20a6ed2a35e8f0ea",
-        "main.js": "891379acb4dbd2dc77757b4bbbb4634377d2e7285aee6459ad49542790ce836b"
+        "main.js": "9814a3a3ad2f9b5d22ebf4398a3729fa9de2f9487530e080c4804cade1a9fcf1"
       }
     },
     {
